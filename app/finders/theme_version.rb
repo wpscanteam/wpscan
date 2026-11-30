@@ -23,7 +23,7 @@ module WPScan
         #
         # @param [ Model::Theme ] theme
         def create_and_load_dynamic_versions_finders(theme)
-          DB::DynamicFinders::Theme.create_versions_finders(theme.slug).each do |finder|
+          WPScan::DB::DynamicFinders::Theme.create_versions_finders(theme.slug).each do |finder|
             finders << finder.new(theme)
           end
         end
