@@ -15,7 +15,7 @@ module WPScan
   module ResponseSizeCap
     # Adds the per request cap, in bytes. nil or 0 disables it.
     module Request
-      attr_accessor :max_response_size
+      attr_accessor :max_response_size, :truncated
 
       # A capped response may be truncated, so it must not be served from the cache to a request
       # allowing a larger one. Uncapped requests keep the stock key.
@@ -23,6 +23,14 @@ module WPScan
         max_size = max_response_size.to_i
 
         max_size.zero? ? super : "#{super}-max_response_size:#{max_size}"
+      end
+
+      private
+
+      # Typhoeus >= 1.7 only caches complete transfers. A truncated one is aborted on purpose and
+      # has its own cache key, so it can be cached. Not called by older versions, which cache it.
+      def cacheable_response?(response)
+        super || (truncated && !response.cached?)
       end
     end
 
@@ -35,9 +43,12 @@ module WPScan
         # A caller doing its own streaming (e.g. Target#log_file?) has its own handling
         return if max_size.zero? || request.streaming?
 
+        request.truncated = false
+
         easy.on_body do |_chunk, easy_handle|
           next :unyielded if easy_handle.response_body.bytesize < max_size
 
+          request.truncated = true
           WPScan.truncated_responses << easy_handle.effective_url
           :abort
         end
