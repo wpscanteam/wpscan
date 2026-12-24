@@ -29,13 +29,14 @@ module WPScan
       browser = Ferrum::Browser.new(headless: false)
 
       puts 'SAML authentication needed. Log in via the browser window that just opened, then press enter.'
-      browser.goto(login_url)
+      browser.go_to(login_url)
       gets # Waits for user input
 
       # Attempt an innocuous command to check if the browser is still responsive
-      browser.current_url
+      browser.url
 
-      browser.cookies.all
+      # Keyed by name, so that a cookie set by several domains is only sent once
+      browser.cookies.to_a.to_h { |cookie| [cookie.name, cookie] }
     rescue Ferrum::BinaryNotFoundError, Ferrum::EmptyPathError => e
       raise WPScan::Error::BrowserFailed, chrome_not_found_message(e)
     rescue Ferrum::Error => e
