@@ -6,6 +6,9 @@ require_relative 'theme_version/woo_framework_meta_generator'
 module WPScan
   module Finders
     module ThemeVersion
+      # Holds the modules named after the theme slugs, so that a slug can't hide a constant used in here
+      module Dynamic; end
+
       # Theme Version Finder
       class Base
         include WPScan::Finders::UniqueFinder
@@ -23,7 +26,7 @@ module WPScan
         #
         # @param [ Model::Theme ] theme
         def create_and_load_dynamic_versions_finders(theme)
-          WPScan::DB::DynamicFinders::Theme.create_versions_finders(theme.slug).each do |finder|
+          DB::DynamicFinders::Theme.create_versions_finders(theme.slug).each do |finder|
             finders << finder.new(theme)
           end
         end
