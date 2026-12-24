@@ -8,10 +8,19 @@ updates:
   - package-ecosystem: "bundler"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     # Wait 7 days after a release before opening an update PR
     cooldown:
       default-days: 7
+    # Also update the dependencies of our dependencies, which are skipped by default
+    allow:
+      - dependency-type: "all"
+    # One PR for all minor and patch updates. Major updates get their own PRs
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"

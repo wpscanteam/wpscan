@@ -21,7 +21,7 @@ RUN chmod -R a+r /usr/local/bundle
 
 FROM ruby:4.0.10-alpine
 LABEL maintainer="WPScan Team <contact@wpscan.com>"
-LABEL org.opencontainers.image.source https://github.com/wpscanteam/wpscan
+LABEL org.opencontainers.image.source=https://github.com/wpscanteam/wpscan
 
 RUN adduser -h /wpscan -g WPScan -D wpscan
 
