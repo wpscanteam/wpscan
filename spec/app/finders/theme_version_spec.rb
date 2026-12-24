@@ -33,4 +33,15 @@ describe WPScan::Finders::ThemeVersion::Base do
       end
     end
   end
+
+  describe 'when a theme slug has the same name as one of our constants' do
+    before { allow(target).to receive(:content_dir).and_return('wp-content') }
+
+    %w[DB model regexp theme-version].each do |slug|
+      it "does not hide the constant for #{slug}" do
+        expect { described_class.new(WPScan::Model::Plugin.new(slug, target)) }
+          .not_to(change { WPScan::Finders::ThemeVersion.constants(false).sort })
+      end
+    end
+  end
 end
