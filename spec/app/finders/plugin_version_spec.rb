@@ -35,18 +35,14 @@ describe WPScan::Finders::PluginVersion::Base do
     end
   end
 
-  describe 'when a plugin slug creates a module named after a top-level constant' do
+  describe 'when a plugin slug has the same name as one of our constants' do
     before { allow(target).to receive(:content_dir).and_return('wp-content') }
 
-    after do
-      namespace = WPScan::Finders::PluginVersion
-      namespace.send(:remove_const, :DB) if namespace.const_defined?(:DB, false)
-    end
-
-    it 'does not raise when another plugin version finder is created' do
-      described_class.new(WPScan::Model::Plugin.new('DB', target))
-
-      expect { described_class.new(WPScan::Model::Plugin.new('spec', target)) }.to_not raise_error
+    %w[DB model regexp plugin-version].each do |slug|
+      it "does not hide the constant for #{slug}" do
+        expect { described_class.new(WPScan::Model::Plugin.new(slug, target)) }
+          .not_to(change { WPScan::Finders::PluginVersion.constants(false).sort })
+      end
     end
   end
 end

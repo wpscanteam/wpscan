@@ -10,7 +10,7 @@ module WPScan
         end
 
         def self.version_finder_module
-          Finders::PluginVersion
+          Finders::PluginVersion::Dynamic
         end
 
         # @param [ Symbol ] finder_class

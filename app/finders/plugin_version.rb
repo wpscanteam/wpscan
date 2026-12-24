@@ -5,6 +5,9 @@ require_relative 'plugin_version/readme'
 module WPScan
   module Finders
     module PluginVersion
+      # Holds the modules named after the plugin slugs, so that a slug can't hide a constant used in here
+      module Dynamic; end
+
       # Plugin Version Finder
       class Base
         include WPScan::Finders::UniqueFinder
@@ -20,7 +23,7 @@ module WPScan
         #
         # @param [ Model::Plugin ] plugin
         def create_and_load_dynamic_versions_finders(plugin)
-          WPScan::DB::DynamicFinders::Plugin.create_versions_finders(plugin.slug).each do |finder|
+          DB::DynamicFinders::Plugin.create_versions_finders(plugin.slug).each do |finder|
             finders << finder.new(plugin)
           end
         end
