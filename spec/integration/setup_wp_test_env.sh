@@ -58,10 +58,14 @@ ddev exec wp user create author1 author1@example.com --role=author --user_pass='
 # Install vulnerable plugins and theme LAST. Old plugin versions (especially WooCommerce 4.6.1)
 # emit deprecation warnings on modern PHP, which wp-cli then prints on every subsequent
 # WP-loading command. Doing this last keeps the rest of the setup output readable and fast.
-ddev exec wp plugin install contact-form-7 --version=5.3.2 --activate --path=wordpress 2>/dev/null
-ddev exec wp plugin install woocommerce --version=4.6.1 --activate --path=wordpress 2>/dev/null
-ddev exec wp plugin install wordpress-seo --version=15.5 --activate --path=wordpress 2>/dev/null
-ddev exec wp theme install twentynineteen --version=1.8 --activate --path=wordpress 2>/dev/null
+#
+# --context=cli is needed since WP-CLI 3.0, which runs these commands in the admin context by default.
+# There, WooCommerce redirects the next command after its activation to its setup wizard and exits, so
+# that command does nothing, without any error.
+ddev exec wp plugin install contact-form-7 --version=5.3.2 --activate --context=cli --path=wordpress 2>/dev/null
+ddev exec wp plugin install woocommerce --version=4.6.1 --activate --context=cli --path=wordpress 2>/dev/null
+ddev exec wp plugin install wordpress-seo --version=15.5 --activate --context=cli --path=wordpress 2>/dev/null
+ddev exec wp theme install twentynineteen --version=1.8 --activate --context=cli --path=wordpress 2>/dev/null
 
 # Enable user registration AFTER plugin activation. Some plugins (notably WooCommerce) touch
 # user-registration settings during activation, so setting this last is the only way to ensure
