@@ -46,30 +46,30 @@ describe WPScan::DB::DynamicFinders::Plugin do
 
     after do
       # Clean up created modules after each test
-      if WPScan::Finders::PluginVersion.const_defined?(module_name, false)
-        WPScan::Finders::PluginVersion.send(:remove_const, module_name)
+      if WPScan::Finders::PluginVersion::Dynamic.const_defined?(module_name, false)
+        WPScan::Finders::PluginVersion::Dynamic.send(:remove_const, module_name)
       end
     end
 
     context 'when the module does not exist' do
       it 'creates and returns a new module' do
-        expect(WPScan::Finders::PluginVersion.const_defined?(module_name, false)).to be false
+        expect(WPScan::Finders::PluginVersion::Dynamic.const_defined?(module_name, false)).to be false
 
         result = subject.maybe_create_module(slug)
 
         expect(result).to be_a Module
-        expect(WPScan::Finders::PluginVersion.const_defined?(module_name, false)).to be true
-        expect(WPScan::Finders::PluginVersion.const_get(module_name)).to eq result
+        expect(WPScan::Finders::PluginVersion::Dynamic.const_defined?(module_name, false)).to be true
+        expect(WPScan::Finders::PluginVersion::Dynamic.const_get(module_name)).to eq result
       end
     end
 
     context 'when the module already exists' do
       before do
-        WPScan::Finders::PluginVersion.const_set(module_name, Module.new)
+        WPScan::Finders::PluginVersion::Dynamic.const_set(module_name, Module.new)
       end
 
       it 'returns the existing module without creating a new one' do
-        existing_module = WPScan::Finders::PluginVersion.const_get(module_name)
+        existing_module = WPScan::Finders::PluginVersion::Dynamic.const_get(module_name)
 
         result = subject.maybe_create_module(slug)
 
@@ -86,7 +86,7 @@ describe WPScan::DB::DynamicFinders::Plugin do
         result = subject.maybe_create_module(slug)
 
         expect(result).to be_a Module
-        expect(WPScan::Finders::PluginVersion.const_defined?(module_name, false)).to be true
+        expect(WPScan::Finders::PluginVersion::Dynamic.const_defined?(module_name, false)).to be true
       end
     end
   end
