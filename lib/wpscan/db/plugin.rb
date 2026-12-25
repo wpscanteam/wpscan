@@ -6,7 +6,7 @@ module WPScan
     class Plugin < WpItem
       # @return [ Hash ]
       def self.metadata
-        @metadata ||= super['plugins'] || {}
+        @metadata ||= WpItem.metadata['plugins'] || {}
       end
     end
   end

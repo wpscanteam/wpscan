@@ -9,6 +9,9 @@ module WPScan
           @df_file ||= DB_DIR.join('dynamic_finders.yml')
         end
 
+        # Subclasses must call this on Base: @all_df_data is per class, so an inherited call would
+        # parse and keep the whole file once per subclass.
+        #
         # @return [ Hash ]
         def self.all_df_data
           @all_df_data ||= YAML.safe_load_file(df_file, permitted_classes: [Regexp])
