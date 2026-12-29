@@ -183,6 +183,9 @@ When using `wpscan` from source, run it outside the git repo to avoid load path 
 **Database Location:**
 Tests override `DB_DIR` to `spec/fixtures/db/`. Production uses `$XDG_CACHE_HOME/wpscan/db` or `~/.cache/wpscan/db` (new installations) or `~/.wpscan/db` (existing installations).
 
+**Gemfile.lock Must Be Kept in Sync:**
+After changing `lib/wpscan/version.rb` or the dependencies in `wpscan.gemspec`, run `bundle install` and commit the updated `Gemfile.lock`. CI fails otherwise. Dependabot does this itself in its PRs.
+
 ## API Integration
 
 **WPScan API:**
