@@ -5,6 +5,9 @@ require_relative 'plugin_version/readme'
 module WPScan
   module Finders
     module PluginVersion
+      # Holds the modules named after the plugin slugs, so that a slug can't hide a constant used in here
+      module Dynamic; end
+
       # Plugin Version Finder
       class Base
         include WPScan::Finders::UniqueFinder
