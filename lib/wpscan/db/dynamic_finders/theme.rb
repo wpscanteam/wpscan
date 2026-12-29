@@ -10,7 +10,7 @@ module WPScan
         end
 
         def self.version_finder_module
-          Finders::ThemeVersion
+          Finders::ThemeVersion::Dynamic
         end
       end
     end

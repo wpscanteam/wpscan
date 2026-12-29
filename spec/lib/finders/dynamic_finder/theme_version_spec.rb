@@ -11,7 +11,7 @@
 # finders in spec/app/finders/plugins|themes to check the items existence from the homepage
 #
 # In case of a failure, it's recommended to use rspec -e "<Full Description>" while fixing.
-# e.g: rspec -e "WPScan::Finders::ThemeVersion::Cardealerpress::HeaderPattern#passive"
+# e.g: rspec -e "WPScan::Finders::ThemeVersion::Dynamic::Cardealerpress::HeaderPattern#passive"
 # The -e option can also be used to test all HeaderPattern, for example: rspec -e "::HeaderPattern"
 
 expected_all = df_expected_all['themes']
@@ -34,7 +34,7 @@ WPScan::DB::DynamicFinders::Theme.versions_finders_configs.each do |slug, config
 
     # The QueryParameter specs are slow given the huge fixture file
     # If someone find a fix for that, please share!
-    describe df_tested_class_constant('ThemeVersion', finder_class, slug), metadata do
+    describe df_tested_class_constant('ThemeVersion::Dynamic', finder_class, slug), metadata do
       subject(:finder) { described_class.new(theme) }
       let(:theme)      { WPScan::Model::Theme.new(slug, target) }
       let(:target)     { WPScan::Target.new('http://wp.lab/') }

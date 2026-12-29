@@ -15,8 +15,8 @@ describe WPScan::DB::DynamicFinders::Theme do
   end
 
   describe '.version_finder_module' do
-    it 'returns Finders::ThemeVersion' do
-      expect(subject.version_finder_module).to eq WPScan::Finders::ThemeVersion
+    it 'returns Finders::ThemeVersion::Dynamic' do
+      expect(subject.version_finder_module).to eq WPScan::Finders::ThemeVersion::Dynamic
     end
   end
 
@@ -26,19 +26,19 @@ describe WPScan::DB::DynamicFinders::Theme do
 
     after do
       # Clean up created modules after each test
-      if WPScan::Finders::ThemeVersion.const_defined?(module_name, false)
-        WPScan::Finders::ThemeVersion.send(:remove_const, module_name)
+      if WPScan::Finders::ThemeVersion::Dynamic.const_defined?(module_name, false)
+        WPScan::Finders::ThemeVersion::Dynamic.send(:remove_const, module_name)
       end
     end
 
-    it 'creates modules in Finders::ThemeVersion instead of PluginVersion' do
-      expect(WPScan::Finders::ThemeVersion.const_defined?(module_name, false)).to be false
+    it 'creates modules in Finders::ThemeVersion::Dynamic instead of PluginVersion' do
+      expect(WPScan::Finders::ThemeVersion::Dynamic.const_defined?(module_name, false)).to be false
 
       result = subject.maybe_create_module(slug)
 
       expect(result).to be_a Module
-      expect(WPScan::Finders::ThemeVersion.const_defined?(module_name, false)).to be true
-      expect(WPScan::Finders::ThemeVersion.const_get(module_name)).to eq result
+      expect(WPScan::Finders::ThemeVersion::Dynamic.const_defined?(module_name, false)).to be true
+      expect(WPScan::Finders::ThemeVersion::Dynamic.const_get(module_name)).to eq result
     end
   end
 end
