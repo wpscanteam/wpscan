@@ -6,7 +6,7 @@ module WPScan
     class Theme < WpItem
       # @return [ Hash ]
       def self.metadata
-        @metadata ||= super['themes'] || {}
+        @metadata ||= WpItem.metadata['themes'] || {}
       end
     end
   end

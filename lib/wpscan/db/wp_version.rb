@@ -6,7 +6,7 @@ module WPScan
     class Version < WpItem
       # @return [ Hash ]
       def self.metadata
-        @metadata ||= super['wordpress'] || {}
+        @metadata ||= WpItem.metadata['wordpress'] || {}
       end
     end
   end

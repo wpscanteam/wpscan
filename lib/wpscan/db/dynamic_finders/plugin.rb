@@ -6,7 +6,7 @@ module WPScan
       class Plugin < Base
         # @return [ Hash ]
         def self.df_data
-          @df_data ||= all_df_data['plugins'] || {}
+          @df_data ||= Base.all_df_data['plugins'] || {}
         end
 
         def self.version_finder_module

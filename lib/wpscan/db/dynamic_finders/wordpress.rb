@@ -6,7 +6,7 @@ module WPScan
       class Wordpress < Base
         # @return [ Hash ]
         def self.df_data
-          @df_data ||= all_df_data['wordpress'] || {}
+          @df_data ||= Base.all_df_data['wordpress'] || {}
         end
 
         # @return [ Constant ]

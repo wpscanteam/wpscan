@@ -11,6 +11,9 @@ module WPScan
         metadata[identifier] || {}
       end
 
+      # Subclasses must call this on WpItem rather than via super: @metadata is per class, so super
+      # would parse and keep the whole file once per subclass.
+      #
       # @return [ JSON ]
       def self.metadata
         @metadata ||= read_json_file(metadata_file)
