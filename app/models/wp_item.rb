@@ -23,7 +23,8 @@ module WPScan
       # @option opts [ Hash ]   :version_detection The options to use when looking for the version
       # @option opts [ String ] :url The URL of the item
       def initialize(slug, blog, opts = {})
-        @slug  = Addressable::URI.unencode(slug)
+        # The slug comes from the scanned site, so once decoded it may not be valid UTF-8
+        @slug  = Addressable::URI.unencode(slug).scrub
         @blog  = blog
         @uri   = Addressable::URI.parse(opts[:url]) if opts[:url]
 

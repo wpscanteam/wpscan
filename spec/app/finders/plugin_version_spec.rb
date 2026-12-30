@@ -45,4 +45,14 @@ describe WPScan::Finders::PluginVersion::Base do
       end
     end
   end
+
+  describe 'when a plugin slug from the scanned site can not be used as is in a constant name' do
+    before { allow(target).to receive(:content_dir).and_return('wp-content') }
+
+    %w[%C5%BFlug %FF].each do |slug|
+      it "does not raise an error for #{slug}" do
+        expect { described_class.new(WPScan::Model::Plugin.new(slug, target)) }.not_to raise_error
+      end
+    end
+  end
 end
