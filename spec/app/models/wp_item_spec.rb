@@ -28,6 +28,13 @@ describe WPScan::Model::WpItem do
 
       its(:slug) { should eql 'theme!2#a' }
     end
+
+    context 'when the slug is not valid UTF-8 once decoded' do
+      let(:slug) { 'a%FFb' }
+
+      its(:slug) { should eql "a\uFFFDb" }
+      its(:classify) { should eql :AB }
+    end
   end
 
   describe '#url' do
