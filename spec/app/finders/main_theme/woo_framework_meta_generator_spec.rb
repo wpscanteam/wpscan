@@ -52,6 +52,23 @@ describe WPScan::Finders::MainTheme::WooFrameworkMetaGenerator do
           )
         end
       end
+
+      context 'when the homepage has invalid bytes in its charset' do
+        let(:homepage_fixture) { 'no_woo_generator.html' }
+        let(:error_404_fixture) { 'no_woo_generator.html' }
+
+        before do
+          stub_request(:get, url).to_return(
+            headers: { 'Content-Type' => 'text/html; charset=utf-8' },
+            body: "<html><head><title>Caf\xE9</title></head></html>".b
+          )
+          stub_request(:get, ERROR_404_URL_PATTERN).to_return(body: '<html></html>')
+        end
+
+        it 'returns nil' do
+          expect(finder.passive).to eql nil
+        end
+      end
     end
   end
 end

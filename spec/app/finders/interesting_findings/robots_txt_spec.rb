@@ -43,6 +43,22 @@ describe WPScan::Finders::InterestingFindings::RobotsTxt do
           )
         end
       end
+
+      context 'when the body has invalid bytes for its charset' do
+        before do
+          stub_request(:get, robots_url).to_return(
+            headers: { 'Content-Type' => 'text/plain; charset=utf-8' },
+            body: "User-agent: *\nDisallow: /caf\xE9\n".b
+          )
+        end
+
+        it 'returns the InterestingFinding result with the invalid bytes replaced' do
+          result = finder.aggressive
+
+          expect(result).to be_a WPScan::Model::RobotsTxt
+          expect(result.interesting_entries).to eql ["/caf\uFFFD"]
+        end
+      end
     end
   end
 end

@@ -12,6 +12,28 @@ describe Typhoeus::Response do
     its(:xml) { should be_a Nokogiri::XML::Document }
   end
 
+  describe '#body' do
+    context 'when the body contains invalid bytes for its charset' do
+      let(:opts) do
+        { body: "Caf\xE9".b, response_headers: "Content-Type: text/plain; charset=UTF-8\r\n" }
+      end
+
+      it 'returns a string with the invalid bytes replaced' do
+        expect(response.body).to eq "Caf\uFFFD"
+        expect(response.body.valid_encoding?).to be true
+      end
+    end
+
+    context 'when the body is binary' do
+      let(:opts) { { body: "Caf\xE9".b } }
+
+      it 'returns it untouched' do
+        expect(response.body).to eq "Caf\xE9".b
+        expect(response.body.encoding).to eql Encoding::BINARY
+      end
+    end
+  end
+
   describe '#request_size' do
     its(:request_size) { should eql 0 }
   end

@@ -47,6 +47,17 @@ describe WPScan::Model::Theme do
 
       its(:author) { should eql nil }
     end
+
+    context 'when the body has invalid bytes for its charset' do
+      before do
+        stub_request(:get, /.*\.css\z/).to_return(
+          headers: { 'Content-Type' => 'text/css; charset=utf-8' },
+          body: "/*\nTheme Name: Caf\xE9\n*/\n".b
+        )
+      end
+
+      its(:style_name) { should eql "Caf\uFFFD" }
+    end
   end
 
   describe '#version' do
