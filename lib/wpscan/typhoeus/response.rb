@@ -3,6 +3,14 @@
 module Typhoeus
   # Custom Response class
   class Response
+    def body
+      raw = super
+      return raw if raw.nil? || raw.valid_encoding?
+
+      @scrubbed_body = raw.scrub unless defined?(@scrubbed_body)
+      @scrubbed_body
+    end
+
     # @return [ Nokogiri::XML ] The response's body parsed by Nokogiri::HTML
     def html
       @html ||= Nokogiri::HTML(body.encode('UTF-8', invalid: :replace, undef: :replace))
